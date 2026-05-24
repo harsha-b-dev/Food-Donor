@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Reports | Food Donor{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="muted">Donation reports</p>
+    <h1>Food quantity by type</h1>
+    <p>Use this chart to understand which food categories are being donated most often.</p>
+</section>
+
+<section class="section">
+    <div class="card">
+        <canvas id="donationChart" height="120"></canvas>
+    </div>
+</section>
+
+<script>
+    const reportData = {{ report_data|tojson }};
+    const labels = Object.keys(reportData);
+    const data = Object.values(reportData);
+
+    new Chart(document.getElementById("donationChart").getContext("2d"), {
+        type: "bar",
+        data: {
+            labels,
+            datasets: [{
+                label: "Quantity donated",
+                data,
+                backgroundColor: "#2f7d4f",
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endblock %}

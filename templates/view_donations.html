@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Available Food | Food Donor{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="muted">{% if current_user.is_admin %}Admin donation list{% else %}Food from other users{% endif %}</p>
+    <h1>{% if current_user.is_admin %}All food donations{% else %}Browse available food{% endif %}</h1>
+    <p>{% if current_user.is_admin %}Review every donated food item and its current status.{% else %}Accept food posted by other users, or donate your own food if you have something to share.{% endif %}</p>
+    {% if not current_user.is_admin %}
+    <div class="toolbar">
+        <a class="button secondary-action" href="{{ url_for('donate') }}">Donate food</a>
+    </div>
+    {% endif %}
+</section>
+
+<section class="section">
+    <div class="table-card">
+        <div class="table-scroll">
+            {% if donations %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Food type</th>
+                        <th>Quantity</th>
+                        <th>Donor</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donation in donations %}
+                    <tr>
+                        <td>{{ donation.id }}</td>
+                        <td>{{ donation.food_type }}</td>
+                        <td>{{ donation.quantity }} kg</td>
+                        <td>{{ donation.donor.username if donation.donor else donation.donor_name }}</td>
+                        <td>{{ donation.address or 'Food Bank' }}</td>
+                        <td><span class="status-pill {{ donation.status|lower }}">{{ donation.status }}</span></td>
+                        <td>
+                            {% if donation.status == 'Pending' and donation.user_id != current_user.id %}
+                            <form method="POST" action="{{ url_for('accept_donation', donation_id=donation.id) }}">
+                                <button type="submit">Accept</button>
+                            </form>
+                            {% endif %}
+                            {% if current_user.is_admin or donation.user_id == current_user.id %}
+                            <form method="POST" action="{{ url_for('ignore_donation', donation_id=donation.id) }}" onsubmit="return confirm('Remove this donation?');">
+                                <button type="submit" class="danger-action">Remove</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">No food listings are available right now.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

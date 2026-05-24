@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Donation Detail | Food Donor{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="muted">Donation detail</p>
+    <h1>{{ donation.food_type }}</h1>
+    <p>Full information for donation #{{ donation.id }}.</p>
+</section>
+
+<section class="section">
+    <div class="table-card">
+        <table>
+            <tr>
+                <th>ID</th>
+                <td>{{ donation.id or 'N/A' }}</td>
+            </tr>
+            <tr>
+                <th>Food type</th>
+                <td>{{ donation.food_type }}</td>
+            </tr>
+            <tr>
+                <th>Quantity</th>
+                <td>{{ donation.quantity }} kg</td>
+            </tr>
+            <tr>
+                <th>Donor</th>
+                <td>{{ donation.donor.username if donation.donor else donation.donor_name }}</td>
+            </tr>
+            <tr>
+                <th>Receiver</th>
+                <td>{{ donation.receiver.username if donation.receiver else 'Not accepted yet' }}</td>
+            </tr>
+            <tr>
+                <th>Contact</th>
+                <td>{{ donation.contact or 'N/A' }}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{ donation.address or 'Food Bank' }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td><span class="status-pill {{ donation.status|lower }}">{{ donation.status }}</span></td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ donation.date.strftime('%Y-%m-%d') }}</td>
+            </tr>
+        </table>
+    </div>
+</section>
+{% endblock %}

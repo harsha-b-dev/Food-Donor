@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Admin | Food Donor{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="muted">Admin workspace</p>
+    <h1>Full platform control</h1>
+    <p>Admin can see every registered user, every donated food listing, received food records, and remove users when needed.</p>
+</section>
+
+<section class="section">
+    <div class="metrics">
+        <div class="metric">
+            <span class="metric-value">{{ users|length }}</span>
+            <span class="metric-label">Registered users</span>
+        </div>
+        <div class="metric">
+            <span class="metric-value">{{ donations|length }}</span>
+            <span class="metric-label">Food donated</span>
+        </div>
+        <div class="metric">
+            <span class="metric-value">{{ received_donations|length }}</span>
+            <span class="metric-label">Food received</span>
+        </div>
+        <div class="metric">
+            <span class="metric-value">Admin</span>
+            <span class="metric-label">Current role</span>
+        </div>
+    </div>
+
+    <div class="grid-3">
+        <a class="card" href="{{ url_for('manage_users') }}">
+            <h3>All users</h3>
+            <p class="muted">View registered users and remove non-admin users.</p>
+        </a>
+        <a class="card" href="{{ url_for('view_donations') }}">
+            <h3>All donations</h3>
+            <p class="muted">See pending and accepted food donations.</p>
+        </a>
+        <a class="card" href="{{ url_for('received_donations') }}">
+            <h3>Received food</h3>
+            <p class="muted">See who accepted food and from which donor.</p>
+        </a>
+    </div>
+</section>
+{% endblock %}

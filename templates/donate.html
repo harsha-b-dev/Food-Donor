@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Donate Food | Food Donor{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="muted">New donation</p>
+    <h1>List food for pickup</h1>
+    <p>Share the food item, quantity, contact number, and pickup location so the donation can be coordinated quickly.</p>
+</section>
+
+<section class="form-wrap">
+    <div class="form-card wide-form">
+        <div class="grid-2">
+            <div>
+                <h2>Donation progress</h2>
+                <p class="muted">{{ total_donations or 0 }} out of {{ goal }} kg donated.</p>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: {{ (total_donations / goal) * 100 if total_donations is not none else 0 }}%;"></div>
+                </div>
+            </div>
+            <div>
+                <h2>Suggested items</h2>
+                <p class="muted">
+                    {% for item in suggested_items %}
+                        {{ item }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+            </div>
+        </div>
+
+        <form action="{{ url_for('donate') }}" method="POST">
+            <div class="grid-2">
+                <div>
+                    <label for="donor_name">Your name</label>
+                    <input type="text" id="donor_name" name="donor_name" required>
+                </div>
+                <div>
+                    <label for="contact">Contact number</label>
+                    <input type="text" id="contact" name="contact" required pattern="[0-9]{10}" title="Enter a 10-digit phone number.">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label for="food_type">Food item</label>
+                    <input type="text" id="food_type" name="food_type" placeholder="Rice, vegetables, meals" required>
+                </div>
+                <div>
+                    <label for="quantity">Quantity in kg</label>
+                    <input type="number" id="quantity" name="quantity" min="1" required>
+                </div>
+            </div>
+
+            <div>
+                <label for="location">Pickup location</label>
+                <select id="location" name="location" onchange="toggleManualLocation()" required>
+                    <option value="">Select a pickup location</option>
+                    <option value="Community Center">Community Center</option>
+                    <option value="Food Bank">Food Bank</option>
+                    <option value="Local Church">Local Church</option>
+                    <option value="Library">Library</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div id="manual-location" style="display: none;">
+                <label for="manual_location">Custom location</label>
+                <input type="text" id="manual_location" name="manual_location" placeholder="Enter pickup address">
+            </div>
+
+            <button type="submit">Submit donation</button>
+        </form>
+    </div>
+</section>
+
+<script>
+    function toggleManualLocation() {
+        const locationSelect = document.getElementById("location");
+        const manualLocationDiv = document.getElementById("manual-location");
+        manualLocationDiv.style.display = locationSelect.value === "Other" ? "block" : "none";
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Food Donor | Donate Food Locally{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="muted">Community food donation platform</p>
+        <h1>Together, we can end hunger.</h1>
+        <p>Your extra food can fill someone's plate. Donate, share, and nourish people in your community.</p>
+        <div class="hero-actions">
+            <a class="button" href="{{ url_for('register') }}">Start donating</a>
+            <a class="button secondary-action" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+    <div class="hero-panel" aria-label="Volunteer handing over donated food">
+        <div class="hero-stats">
+            <div class="stat-tile">
+                <strong>3</strong>
+                <span>Quick steps</span>
+            </div>
+            <div class="stat-tile">
+                <strong>24/7</strong>
+                <span>Donation access</span>
+            </div>
+            <div class="stat-tile">
+                <strong>Local</strong>
+                <span>Pickup support</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section story-section">
+    <div class="story-image">
+        <img src="{{ url_for('static', filename='images/share-hope-hero.png') }}" alt="Food donation app with available food listings">
+    </div>
+    <div>
+        <p class="muted">Share food. Spread hope.</p>
+        <h2>People can browse food listings like a local marketplace.</h2>
+        <p class="section-intro">A donor posts surplus food, another user finds it, and the donation gets accepted. Simple, meaningful, and easy to understand.</p>
+        <a class="button secondary-action" href="{{ url_for('view_donations') }}">Browse donations</a>
+    </div>
+</section>
+
+<section class="section image-strip" aria-label="Food donation visuals">
+    <img src="{{ url_for('static', filename='images/end-hunger-hero.png') }}" alt="Food donation awareness poster">
+    <img src="{{ url_for('static', filename='images/community-donation-scene.png') }}" alt="Volunteer giving food to a family">
+</section>
+
+<section class="section steps-band">
+    <div class="grid-3">
+        <article class="mission-card">
+            <h2>Register</h2>
+            <p class="muted">Create your donor account and keep your donation activity in one place.</p>
+        </article>
+        <article class="mission-card">
+            <h2>Donate</h2>
+            <p class="muted">Add food type, quantity, contact details, and pickup location in a clear form.</p>
+        </article>
+        <article class="mission-card">
+            <h2>Track</h2>
+            <p class="muted">Review available, accepted, and received donations from the dashboard.</p>
+        </article>
+    </div>
+</section>
+
+<section class="closing-visual" aria-label="Community food donation illustration">
+    <div>
+        <p class="muted">Together, we can end hunger</p>
+        <h2>A small act of sharing can create a big change.</h2>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Received Food | Food Donor{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="muted">{% if current_user.is_admin %}Admin received records{% else %}My received food{% endif %}</p>
+    <h1>{% if current_user.is_admin %}All received food{% else %}Food you accepted{% endif %}</h1>
+    <p>{% if current_user.is_admin %}See every accepted donation with donor and receiver details.{% else %}These are the food donations you accepted from other users.{% endif %}</p>
+</section>
+
+<section class="section">
+    <div class="table-card">
+        <div class="table-scroll">
+            {% if donations %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Food type</th>
+                        <th>Quantity</th>
+                        <th>Donor</th>
+                        <th>Received by</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donation in donations %}
+                    <tr>
+                        <td>{{ donation.id or 'N/A' }}</td>
+                        <td>{{ donation.food_type }}</td>
+                        <td>{{ donation.quantity }} kg</td>
+                        <td>{{ donation.donor.username if donation.donor else donation.donor_name }}</td>
+                        <td>{{ donation.receiver.username if donation.receiver else 'N/A' }}</td>
+                        <td>{{ donation.address or 'Food Bank' }}</td>
+                        <td>{{ donation.date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <form method="GET" action="{{ url_for('donation_detail', donation_id=donation.id) }}">
+                                <button type="submit">View details</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">No received food records yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

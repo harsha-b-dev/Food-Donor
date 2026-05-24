@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Food Donor{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <h2>User Menu</h2>
+        <nav>
+            <a href="{{ url_for('view_donations') }}">Browse food</a>
+            <a href="{{ url_for('donate') }}">Donate food</a>
+            <a href="{{ url_for('donor_dashboard') }}">My donations</a>
+            <a href="{{ url_for('received_donations') }}">Food I received</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
+        </nav>
+    </aside>
+
+    <section class="content-panel">
+        <div class="page-hero">
+            <p class="muted">User dashboard</p>
+            <h1>Find food donated by others.</h1>
+            <p>Like an OLX-style listing page, you can browse available donated food from other users, accept what you need, or post your own donation.</p>
+            <div class="toolbar">
+                <a class="button" href="{{ url_for('view_donations') }}">Browse available food</a>
+                <a class="button secondary-action" href="{{ url_for('donate') }}">Donate food</a>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <span class="metric-value">{{ available_count }}</span>
+                <span class="metric-label">Food listings from others</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value">{{ my_donations_count }}</span>
+                <span class="metric-label">My donations</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value">{{ received_count }}</span>
+                <span class="metric-label">Food I received</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value">Open</span>
+                <span class="metric-label">Marketplace status</span>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-scroll">
+                {% if recent_donations %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food</th>
+                            <th>Quantity</th>
+                            <th>Donor</th>
+                            <th>Location</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for donation in recent_donations %}
+                        <tr>
+                            <td>{{ donation.food_type }}</td>
+                            <td>{{ donation.quantity }} kg</td>
+                            <td>{{ donation.donor.username if donation.donor else donation.donor_name }}</td>
+                            <td>{{ donation.address or 'Food Bank' }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('accept_donation', donation_id=donation.id) }}">
+                                    <button type="submit">Accept</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">No other users have posted food yet. You can be the first to donate.</div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

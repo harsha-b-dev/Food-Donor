@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Food Donor{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="form-card">
+        <h1>Welcome back</h1>
+        <p class="muted">Login with your username or email to manage donations.</p>
+        <form action="{{ url_for('login') }}" method="POST">
+            <div>
+                <label for="username">Username or email</label>
+                <input type="text" id="username" name="username" placeholder="harsha or name@email.com" required>
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

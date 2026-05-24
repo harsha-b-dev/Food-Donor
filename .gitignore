@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Flask/runtime files
+.env
+instance/*.db
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# User uploads
+static/uploads/*
+!static/uploads/.gitkeep
+static/profile_pics/*
+!static/profile_pics/.gitkeep
+
+# Local IDE/editor files
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
