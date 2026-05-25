@@ -2,7 +2,6 @@
 
 **Status:** Completed  
 **Project Type:** Full-stack Flask web application  
-**Live Demo:** Coming soon / Add your deployed link here
 
 Food Donor is a community food donation platform where users can donate extra food, browse food donated by other users, accept available donations, and track their own donation activity. The admin side allows platform management, including viewing registered users, food donations, received food records, and removing users when needed.
 
@@ -89,15 +88,6 @@ password: admin123
 
 For real deployment, change these values using environment variables. See `.env.example`.
 
-## Portfolio Summary
-
-**Project Name:** Food Donor  
-**Description:** A food donation web platform that connects donors with people who need food through a simple marketplace-style flow.  
-**Technologies:** Python, Flask, SQLite, SQLAlchemy, Flask-Login, HTML, CSS, Jinja2  
-**Status:** Completed  
-**Live Demo:** Add deployed URL here  
-**GitHub Repository:** Add GitHub repository URL here
-
 ## Run Locally
 
 ```cmd
@@ -105,7 +95,7 @@ cd FoodDonation-main
 python -m venv venv
 venv\Scripts\activate
 python -m pip install -r requirements.txt
-python run_app.py
+python app.py
 ```
 
 Open:
@@ -128,8 +118,7 @@ ADMIN_PASSWORD=admin123
 ## Project Structure
 
 ```text
-app.py                 Flask app, routes, database models, auth, admin logic
-run_app.py             Local development launcher
+app.py                 Flask app, routes, database models, auth, admin logic, local launcher
 templates/             HTML templates
 static/app.css         Main stylesheet
 static/images/         Project images and logo
